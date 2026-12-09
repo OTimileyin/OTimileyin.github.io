@@ -2,170 +2,529 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Oluwatimileyin (Tim) Oyelabi | AI Engineer in training</title>
-<meta name="description" content="Portfolio of Oluwatimileyin Timothy Oyelabi: AI Engineer in training (Python, LLM APIs), Software Engineering Fellow at Learn2Earn NG, hackathon builder and IoT prototyper in Lagos, Nigeria.">
+<meta name="description" content="Oluwatimileyin Timothy Oyelabi: AI Engineer in training (Python, LLM APIs), Software Engineering Fellow at Learn2Earn NG, AI-assisted product builder and IoT prototyper in Lagos, Nigeria.">
+<script>
+  (function(){try{var t=localStorage.getItem('theme');if(!t){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.setAttribute('data-theme',t)}catch(e){document.documentElement.setAttribute('data-theme','light')}})();
+</script>
 <style>
-  :root{--bg:#fff;--fg:#000;--muted:#000;--line:#000}
-  @media (prefers-color-scheme:dark){:root{--bg:#000;--fg:#fff;--muted:#fff;--line:#fff}}
-  *{box-sizing:border-box}
-  html{-webkit-text-size-adjust:100%}
-  body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 "Helvetica Neue",Helvetica,Arial,sans-serif;overflow-x:hidden}
-  a{color:var(--fg);text-decoration:underline;text-underline-offset:3px}
-  a:hover{text-decoration-thickness:2px}
-  :focus-visible{outline:2px solid var(--fg);outline-offset:3px}
-  .skip{position:absolute;left:-999px;top:8px;background:var(--fg);color:var(--bg);padding:8px 12px;border-radius:4px}
-  .skip:focus{left:8px}
-  .wrap{max-width:860px;margin:0 auto;padding:56px 22px 40px}
-  header h1{font-size:clamp(30px,6vw,44px);line-height:1.1;margin:0 0 8px;letter-spacing:-.01em}
-  .role{font-weight:700;margin:0 0 14px}
-  .lead{max-width:660px;margin:0 0 20px;opacity:.8}
-  .links{display:flex;flex-wrap:wrap;gap:10px}
-  .btn{border:1.5px solid var(--fg);border-radius:6px;padding:8px 14px;color:var(--fg);font-size:15px;text-decoration:none}
-  .btn:hover{background:var(--fg);color:var(--bg)}
-  .btn.primary{background:var(--fg);color:var(--bg)}
-  .btn.primary:hover{background:var(--bg);color:var(--fg)}
-  section{margin-top:52px}
-  h2{font-size:22px;margin:0 0 16px;padding-bottom:8px;border-bottom:1.5px solid var(--line)}
-  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
-  .stat{border:1.5px solid var(--line);border-radius:6px;padding:14px}
-  .stat b{display:block;font-size:22px}
-  .stat span{font-size:14px;opacity:.8}
-  .cards{display:grid;gap:14px}
-  .card{border:1.5px solid var(--line);border-radius:6px;padding:18px}
-  .card h3{margin:0 0 2px;font-size:18px}
-  .meta{font-size:14px;margin:0 0 8px;opacity:.7}
-  .card p{margin:0 0 8px}
-  .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
-  .tag{font-size:13px;background:var(--fg);color:var(--bg);border-radius:4px;padding:2px 8px}
-  .row{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-  .row .when{font-size:14px;opacity:.7;white-space:nowrap}
-  ul{margin:6px 0 0;padding-left:20px} li{margin:3px 0}
-  footer{margin-top:56px;font-size:14px;border-top:1.5px solid var(--line);padding-top:16px;opacity:.8}
+:root{
+  --bg:#fff;--text:#0a0a0a;--muted:#525252;--line:rgba(0,0,0,.12);--soft:rgba(0,0,0,.05);
+  --accent:#0a0a0a;--on-accent:#fff;--shadow:0 24px 50px -28px rgba(0,0,0,.35);
+  --sans:"Helvetica Neue",Helvetica,Arial,sans-serif;--radius:8px;--header:64px;
+  --gutter:clamp(16px,4vw,56px);--wrap:1120px;--ease:cubic-bezier(.22,.61,.36,1)
+}
+[data-theme="dark"]{--bg:#0a0a0a;--text:#fafafa;--muted:#a3a3a3;--line:rgba(255,255,255,.16);--soft:rgba(255,255,255,.08);--accent:#fafafa;--on-accent:#0a0a0a;--shadow:0 24px 50px -28px rgba(0,0,0,.9)}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--header) + 12px);-webkit-text-size-adjust:100%}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--text);font:16px/1.65 var(--sans);-webkit-font-smoothing:antialiased;transition:background-color .3s var(--ease),color .3s var(--ease)}
+h1,h2,h3,p,ul,dl,dd{margin:0}ul{padding:0;list-style:none}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+img{display:block;max-width:100%;height:auto}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+::selection{background:var(--accent);color:var(--on-accent)}
+.skip{position:absolute;left:16px;top:-60px;z-index:200;padding:10px 16px;background:var(--text);color:var(--bg);border-radius:8px}
+.skip:focus{top:12px}
+.wrap{max-width:calc(var(--wrap) + 2*var(--gutter));margin:0 auto;padding:0 var(--gutter)}
+
+/* header */
+header.top{position:sticky;top:0;z-index:100;height:var(--header);background:var(--bg);border-bottom:1px solid transparent;transition:border-color .3s var(--ease),background-color .3s var(--ease)}
+header.top.scrolled{border-bottom-color:var(--line)}
+.nav{height:100%;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{font-size:1.2rem;font-weight:700;letter-spacing:-.01em}
+.menu{display:flex;align-items:center;gap:2px}
+.menu a{padding:8px 10px;font-size:.92rem;color:var(--muted);border-radius:6px}
+.menu a:hover{color:var(--text);background:var(--soft)}
+.icon-btn{width:38px;height:38px;display:inline-grid;place-items:center;border:1px solid var(--line);border-radius:8px}
+.icon-btn:hover{background:var(--soft)}
+.burger{display:none}
+@media (max-width:900px){
+  .burger{display:inline-grid}
+  .menu{position:fixed;inset:var(--header) 0 auto 0;flex-direction:column;align-items:stretch;gap:0;padding:8px var(--gutter) 16px;background:var(--bg);border-bottom:1px solid var(--line);transform:translateY(-8px);opacity:0;visibility:hidden;transition:.2s var(--ease)}
+  .menu.open{transform:none;opacity:1;visibility:visible}
+  .menu a{padding:12px 4px;font-size:1rem;border-bottom:1px solid var(--line);border-radius:0}
+}
+
+/* sections */
+section{padding:72px 0}
+section+section{border-top:1px solid var(--line)}
+.sec-title{font-size:clamp(1.6rem,3vw,2.1rem);font-weight:700;letter-spacing:-.02em;margin-bottom:28px}
+.lead{color:var(--muted);max-width:640px}
+
+/* hero */
+.hero{padding:64px 0 72px}
+.hero-grid{display:grid;grid-template-columns:1.35fr 1fr;gap:48px;align-items:center}
+.hello{color:var(--muted);font-size:1.05rem;margin-bottom:6px}
+.hero h1{font-size:clamp(2.3rem,6vw,4.2rem);line-height:1.04;letter-spacing:-.03em;margin-bottom:12px}
+.role{font-size:clamp(1.15rem,2.2vw,1.45rem);font-weight:700;margin-bottom:18px}
+.hero p.lead{font-size:1.08rem;margin-bottom:22px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.chip{border:1px solid var(--line);border-radius:6px;padding:5px 12px;font-size:.88rem}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:8px;border:1.5px solid var(--accent);font-weight:600;font-size:.95rem;transition:.2s var(--ease)}
+.btn.solid{background:var(--accent);color:var(--on-accent)}
+.btn.solid:hover{opacity:.85}
+.btn.ghost:hover{background:var(--soft)}
+.card{border:1px solid var(--line);border-radius:var(--radius);background:var(--bg)}
+.work-card{padding:24px;box-shadow:var(--shadow)}
+.who{display:flex;gap:14px;align-items:center;margin-bottom:18px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.avatar{width:52px;height:52px;border-radius:8px;background:var(--accent);color:var(--on-accent);display:grid;place-items:center;font-weight:700;font-size:1.15rem;flex:none}
+.who b{display:block}.who span{color:var(--muted);font-size:.9rem}
+.work-card h3{font-size:.95rem;margin-bottom:10px}
+.work-list li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:.92rem}
+.work-list li:last-child{border-bottom:0}
+.work-list span{color:var(--muted);text-align:right}
+@media (max-width:900px){.hero-grid{grid-template-columns:1fr}}
+
+/* about */
+.about-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:48px}
+.about-text p+p{margin-top:14px}
+.quote{margin-top:18px;padding-left:14px;border-left:3px solid var(--accent);font-weight:600}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}
+.stat{padding:16px}.stat b{display:block;font-size:1.9rem;line-height:1.1}.stat span{color:var(--muted);font-size:.85rem}
+.facts{padding:6px 18px}
+.facts div{display:grid;grid-template-columns:110px 1fr;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font-size:.92rem}
+.facts div:last-child{border-bottom:0}
+.facts dt{color:var(--muted)}
+@media (max-width:900px){.about-grid{grid-template-columns:1fr}}
+
+/* timeline */
+.timeline{position:relative;padding-left:26px}
+.timeline::before{content:"";position:absolute;left:5px;top:6px;bottom:6px;width:1px;background:var(--line)}
+.t-item{position:relative;padding-bottom:30px}
+.t-item:last-child{padding-bottom:0}
+.t-item::before{content:"";position:absolute;left:-26px;top:7px;width:11px;height:11px;border-radius:50%;background:var(--bg);border:2px solid var(--accent)}
+.t-item.now::before{background:var(--accent)}
+.t-meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;color:var(--muted);font-size:.85rem;margin-bottom:4px}
+.badge{border:1px solid var(--accent);color:var(--text);border-radius:4px;padding:0 7px;font-size:.75rem;font-weight:600}
+.t-item h3{font-size:1.12rem;line-height:1.35}
+.t-org{color:var(--muted);margin-bottom:8px}
+.t-item ul{list-style:disc;padding-left:20px;color:var(--text)}
+.t-item li{margin:3px 0}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tag{background:var(--accent);color:var(--on-accent);border-radius:4px;padding:2px 9px;font-size:.78rem;font-weight:500}
+.sub-title{font-size:1.15rem;font-weight:700;margin:40px 0 18px}
+
+/* education + awards */
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.grid2 .card{padding:20px}
+.grid2 h3{font-size:1.02rem;line-height:1.35}
+.grid2 .meta{color:var(--muted);font-size:.9rem;margin-top:4px}
+.grid2 p{margin-top:8px;font-size:.95rem}
+@media (max-width:700px){.grid2{grid-template-columns:1fr}}
+.place{font-size:1.5rem;font-weight:700;line-height:1.1;margin-bottom:6px}
+
+/* slider */
+.slider{position:relative}
+.viewport{overflow:hidden;padding:8px 0 4px}
+.track{display:flex;transition:transform .55s var(--ease);will-change:transform}
+.slide{flex:0 0 64%;padding:0 10px;opacity:.35;transform:scale(.9);transition:opacity .45s var(--ease),transform .45s var(--ease)}
+.slide.active{opacity:1;transform:none}
+.slide .card{overflow:hidden;height:100%}
+.shot{aspect-ratio:16/9;background:var(--soft);border-bottom:1px solid var(--line);overflow:hidden;display:grid;place-items:center}
+.shot img{width:100%;height:100%;object-fit:cover;object-position:top;filter:grayscale(1);transition:filter .4s var(--ease)}
+.slide .card:hover .shot img,.slide .card:focus-within .shot img{filter:none}
+.shot .ph{font-weight:700;font-size:clamp(1.4rem,3vw,2.2rem);letter-spacing:-.02em;text-align:center;padding:20px}
+.shot .ph small{display:block;font-size:.85rem;font-weight:500;color:var(--muted);letter-spacing:0;margin-top:6px}
+.s-body{padding:20px 22px 22px}
+.kicker{color:var(--muted);font-size:.85rem;margin-bottom:4px}
+.s-body h3{font-size:1.35rem;letter-spacing:-.01em}
+.concept{margin:6px 0 14px;color:var(--muted)}
+.s-body h4{font-size:.92rem;margin:12px 0 4px}
+.s-body ul{list-style:disc;padding-left:20px;font-size:.95rem}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.links .btn{padding:8px 14px;font-size:.88rem}
+.controls{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:22px}
+.dots{display:flex;gap:8px}
+.dot{width:10px;height:10px;border-radius:50%;border:1.5px solid var(--accent)}
+.dot[aria-current="true"]{background:var(--accent)}
+@media (max-width:800px){.slide{flex-basis:88%;padding:0 6px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.skills .card{padding:20px}
+.skills h3{font-size:1rem;margin-bottom:12px}
+.skills .tags{margin-top:0}
+.skills .tag{font-size:.85rem;padding:4px 10px}
+@media (max-width:700px){.skills{grid-template-columns:1fr}}
+
+/* contact */
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+.c-list li{display:flex;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.c-list span{color:var(--muted)}
+.c-list a{text-decoration:underline;text-underline-offset:3px}
+form.card{padding:22px;display:grid;gap:12px}
+label{font-size:.88rem;font-weight:600}
+input,textarea{width:100%;font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:10px 12px}
+textarea{min-height:120px;resize:vertical}
+.note{color:var(--muted);font-size:.82rem}
+@media (max-width:800px){.contact{grid-template-columns:1fr}}
+footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-size:.88rem}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<div class="wrap">
 
-<header>
-  <h1>Oluwatimileyin (Tim) Oyelabi</h1>
-  <p class="role">AI Engineer in training &middot; Python &amp; LLM APIs &middot; Lagos, Nigeria</p>
-  <p class="lead">Software Engineering Fellow (AI-Native track) at Learn2Earn NG (Talent Nation). I build with LLM APIs and AI coding tools, and I come from hardware: team IoT prototypes on Arduino and ESP32, plus two years teaching coding and robotics to young learners.</p>
-  <div class="links">
-    <a class="btn primary" href="cv.pdf">Download CV</a>
-    <a class="btn" href="https://github.com/OTimileyin">GitHub</a>
-    <a class="btn" href="https://linkedin.com/in/timoyelabi">LinkedIn</a>
-    <a class="btn" href="mailto:oyelabitimi3@gmail.com">oyelabitimi3@gmail.com</a>
+<header class="top" id="top">
+  <div class="wrap nav">
+    <a href="#home" class="brand">Tim Oyelabi</a>
+    <nav class="menu" id="menu" aria-label="Main">
+      <a href="#home">Home</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#education">Education</a><a href="#awards">Hackathons</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+    </nav>
+    <div style="display:flex;gap:8px">
+      <button class="icon-btn" id="theme" aria-label="Switch between light and dark mode">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+      <button class="icon-btn burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
   </div>
 </header>
 
 <main id="main">
-<section>
-  <h2>Highlights</h2>
-  <div class="stats">
-    <div class="stat"><b>1st Runner-Up</b><span>BimpeAI Lagos Agentic AI Hack Night 2026, with Kollect (team)</span></div>
-    <div class="stat"><b>100+</b><span><a href="https://github.com/search?q=author%3AOTimileyin+is%3Apr+is%3Amerged&amp;type=pullrequests">merged pull requests</a> to Stellar ecosystem projects via Drips Wave</span></div>
-    <div class="stat"><b>3rd of 85</b><span>teams from 18 countries, IEEE TEMS Global Case Competition 2024</span></div>
-    <div class="stat"><b>3</b><span>solo products taken from idea to deployment in 2026</span></div>
-  </div>
-</section>
 
-<section>
-  <h2>Projects</h2>
-  <div class="cards">
-    <div class="card">
-      <h3>Oyevolve</h3>
-      <p class="meta">Solo, 2026 &middot; Qubators programme submission &middot; <a href="https://oyevolve.vercel.app">Live demo</a> &middot; <a href="https://github.com/OTimileyin/Oyevolve">Code</a></p>
-      <p>An AI course intelligence platform that analyses course materials and connects learning concepts to assessment questions, so learners can see what was taught and where their gaps are.</p>
-      <ul>
-        <li>Conceived the product and wrote the requirements.</li>
-        <li>Directed AI-assisted development with OpenAI Codex, including Gemini-powered workflows that extract concepts and map assessment questions to evidence.</li>
-        <li>Reviewed the generated code and tested key workflows by hand and with Playwright before deploying.</li>
+<section class="hero" id="home">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="hello">Hello, I'm</p>
+      <h1>Oluwatimileyin (Tim) Oyelabi</h1>
+      <p class="role">AI Engineer in training</p>
+      <p class="lead">I take products from idea to a live link by writing the requirements, directing AI coding tools, reviewing what they produce and testing the result. Before software, I built IoT prototypes and taught Arduino and robotics in Lagos schools.</p>
+      <div class="chips"><span class="chip">AI-assisted product building</span><span class="chip">LLM APIs and prompting</span><span class="chip">Hardware and IoT</span></div>
+      <div class="cta">
+        <a class="btn solid" href="#projects">View projects</a>
+        <a class="btn ghost" href="cv.pdf">Download CV</a>
+        <a class="btn ghost" href="#contact">Get in touch</a>
+      </div>
+    </div>
+    <aside class="card work-card" aria-label="Summary">
+      <div class="who"><div class="avatar" aria-hidden="true">TO</div><div><b>Oluwatimileyin Oyelabi</b><span>Lagos, Nigeria</span></div></div>
+      <h3>What I work with</h3>
+      <ul class="work-list">
+        <li>LLM APIs <span>OpenAI, Gemini</span></li>
+        <li>AI coding tools <span>Codex, Claude, Antigravity</span></li>
+        <li>Python <span>learning, fellowship core</span></li>
+        <li>Web stacks I've shipped <span>Next.js, TypeScript</span></li>
+        <li>Hardware <span>Arduino, ESP32, C/C++</span></li>
       </ul>
-      <div class="tags"><span class="tag">Next.js</span><span class="tag">TypeScript</span><span class="tag">Gemini API</span><span class="tag">PostgreSQL</span><span class="tag">Playwright</span></div>
-    </div>
-    <div class="card">
-      <h3>Jisr Pay</h3>
-      <p class="meta">Solo, 2026 &middot; Stellar Testnet &middot; <a href="https://github.com/jisr-pay">Code</a></p>
-      <p>Cross-border payments on Stellar Testnet: a three-stage pipeline (Rate-Scout, Router, Reconciler) compares illustrative corridor fees, builds a Soroban payment and checks its result. English and Arabic interface with right-to-left layout.</p>
-      <ul><li>Took it from idea to Testnet demo (concept, requirements, contract, build and pitch), directing Replit and Antigravity.</li></ul>
-      <div class="tags"><span class="tag">TypeScript</span><span class="tag">Stellar</span><span class="tag">Soroban</span></div>
-    </div>
-    <div class="card">
-      <h3>veri-earn</h3>
-      <p class="meta">Solo, 2026 &middot; Midnight Network &middot; <a href="https://veri-earn.vercel.app">Live demo</a> &middot; <a href="https://github.com/OTimileyin/veri-earn">Code</a></p>
-      <p>Lets gig workers prove completed tasks and earnings with zero-knowledge proofs generated in the browser, without revealing their identity or task details. Contract deployed on Midnight Preprod.</p>
-      <ul><li>Took it from idea to on-chain deployment, directing Replit, Antigravity, Claude and Codex.</li></ul>
-      <div class="tags"><span class="tag">Compact</span><span class="tag">Midnight.js</span><span class="tag">Zero-knowledge</span></div>
-    </div>
-    <div class="card">
-      <h3>Kollect</h3>
-      <p class="meta">Team, 2026 &middot; 1st Runner-Up, BimpeAI Lagos Agentic AI Hack Night</p>
-      <p>An AI assistant for debt collection that follows up with debtors by phone call, email and text message. I produced the team's demo video.</p>
-      <div class="tags"><span class="tag">Agentic AI</span><span class="tag">Hackathon</span></div>
-    </div>
-    <div class="card">
-      <h3>IoT prototypes at NITHUB</h3>
-      <p class="meta">NITHUB IoT ecosystem, University of Lagos &middot; 2022 to 2024 &middot; team projects</p>
-      <ul>
-        <li>Smart home: ESP32, DHT11, smoke sensor, alarm and RFID access</li>
-        <li>Smart farm: soil moisture and gas sensors</li>
-        <li>Self-moving robot car</li>
-        <li>Smart waste bin on Arduino Uno; I wrote the C++ program</li>
-      </ul>
+    </aside>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <h2 class="sec-title">About me</h2>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>I'm a Software Engineering Fellow on the AI-Native track at Learn2Earn NG (Talent Nation), training as an AI engineer in Python. In 2026 I took three products from idea to deployment on my own: Oyevolve, a Gemini-powered course intelligence platform; Jisr Pay, cross-border payments on Stellar Testnet; and veri-earn, zero-knowledge earnings proofs on the Midnight Network.</p>
+        <p>My way of building is to own the product end to end: the concept, the requirements, directing AI coding tools such as OpenAI Codex, Claude, Antigravity and Replit, then reviewing the code and testing it by hand and with Playwright. I'm open about that, and I'm working towards writing more of the code myself.</p>
+        <p>My background is hardware and teaching. I was part of the IoT ecosystem at NITHUB, University of Lagos, where our team built a smart home, a smart farm, a self-moving robot car and a smart waste bin, and I taught Arduino programming and robotics to learners aged 10 to 17 across Lagos schools.</p>
+      </div>
+      <div>
+        <div class="stats">
+          <div class="card stat"><b>3</b><span>solo products shipped in 2026</span></div>
+          <div class="card stat"><b>100+</b><span>merged open-source pull requests</span></div>
+          <div class="card stat"><b>4</b><span>team IoT prototypes</span></div>
+        </div>
+        <dl class="card facts">
+          <div><dt>Based in</dt><dd>Lagos, Nigeria</dd></div>
+          <div><dt>Right now</dt><dd>Learn2Earn fellow (AI-Native track), FlyRank AI self-paced intern, NYSC</dd></div>
+          <div><dt>Recent win</dt><dd>1st Runner-Up, BimpeAI Lagos Agentic AI Hack Night 2026, with Kollect</dd></div>
+          <div><dt>Focus</dt><dd>LLM APIs, prompt engineering and RAG in Python</dd></div>
+          <div><dt>Languages</dt><dd>English, Yoruba</dd></div>
+        </dl>
+      </div>
     </div>
   </div>
 </section>
 
-<section>
-  <h2>Experience</h2>
-  <div class="cards">
-    <div class="card"><div class="row"><h3>Software Engineering Fellow, AI-Native Track</h3><span class="when">Feb 2026 to present</span></div>
-      <p class="meta">Learn2Earn NG (Talent Nation), Lagos</p>
-      <p>A 24-month, project-based programme where every project passes peer code review. Completed the four-week selection Piscine (Nov to Dec 2025).</p></div>
-    <div class="card"><div class="row"><h3>Backend AI Engineering Intern (self-paced programme)</h3><span class="when">Jul 2026 to present</span></div>
-      <p class="meta">FlyRank AI, remote</p>
-      <p>Enrolled on the Backend AI Engineering and AI Fluency tracks, covering Python API services that call language models. Onboarding completed.</p></div>
-    <div class="card"><div class="row"><h3>Open-Source Contributor</h3><span class="when">2026 to present</span></div>
-      <p class="meta">Stellar ecosystem, Drips Wave</p>
-      <p>100+ merged pull requests covering documentation, deployment readiness and maintainer-requested fixes, using AI-assisted development.</p></div>
-    <div class="card"><div class="row"><h3>STEM Instructor, Part-time</h3><span class="when">Sep 2025 to Dec 2025</span></div>
-      <p class="meta">Talent Code Africa, Lagos (hybrid)</p>
-      <p>Designed and delivered STEM, robotics and coding lessons and hands-on curricula for primary and secondary school students.</p></div>
-    <div class="card"><div class="row"><h3>Robotics Instructor</h3><span class="when">Apr 2024 to Nov 2025</span></div>
-      <p class="meta">Various schools in Lagos</p>
-      <p>Taught coding and robotics, including Arduino with the Tinkercad simulator and a summer programme at Meadow Hall Schools.</p></div>
-    <div class="card"><div class="row"><h3>SIWES Trainee, Arduino Programming and Embedded Systems</h3><span class="when">Apr 2024 to Sep 2024</span></div>
-      <p class="meta">Automachoice Systems, Lagos</p>
-      <p>Taught Arduino programming fundamentals in partner schools, including a self-driving motor car project. Programmed Arduino in C/C++ to drive LEDs, buzzers and servo, DC and stepper motors, and interfaced ultrasonic, DHT11, IR and joystick sensors.</p></div>
+<section id="experience">
+  <div class="wrap">
+    <h2 class="sec-title">Experience</h2>
+    <div class="timeline">
+      <article class="t-item now">
+        <div class="t-meta">Feb 2026 to present <span class="badge">Current</span></div>
+        <h3>Software Engineering Fellow, AI-Native Track</h3>
+        <p class="t-org">Learn2Earn NG (Talent Nation) · Lagos</p>
+        <ul><li>Study and build in a 24-month, project-based programme where every project passes peer code review, now centred on Python and AI engineering.</li><li>Completed Go and Bash projects through peer review after the four-week selection Piscine (Nov to Dec 2025), including a backtracking Sudoku solver.</li></ul>
+        <div class="tags"><span class="tag">Python</span><span class="tag">Go</span><span class="tag">Bash</span><span class="tag">Linux</span><span class="tag">Git</span></div>
+      </article>
+      <article class="t-item now">
+        <div class="t-meta">Jul 2026 to present <span class="badge">Current</span></div>
+        <h3>Backend AI Engineering Intern (self-paced programme)</h3>
+        <p class="t-org">FlyRank AI · Remote</p>
+        <ul><li>Enrolled on the Backend AI Engineering and AI Fluency tracks, covering Python API services that call language models. Onboarding completed.</li></ul>
+        <div class="tags"><span class="tag">Python</span><span class="tag">LLM APIs</span></div>
+      </article>
+      <article class="t-item now">
+        <div class="t-meta">2026 to present <span class="badge">Current</span></div>
+        <h3>Open-Source Contributor</h3>
+        <p class="t-org">Stellar ecosystem · Drips Wave · Remote</p>
+        <ul><li>100+ merged pull requests across Stellar ecosystem repositories, covering documentation, deployment readiness and fixes requested by maintainers, using AI-assisted development.</li></ul>
+        <div class="tags"><span class="tag">Git</span><span class="tag">GitHub</span><span class="tag">AI coding assistants</span></div>
+      </article>
+      <article class="t-item">
+        <div class="t-meta">Sep 2025 to Dec 2025</div>
+        <h3>STEM Instructor, Part-time</h3>
+        <p class="t-org">Talent Code Africa · Lagos (hybrid)</p>
+        <ul><li>Designed and delivered STEM, robotics and coding lessons for primary and secondary school students.</li><li>Developed hands-on curricula building critical thinking, algorithmic logic and problem-solving.</li><li>Managed classroom logistics and student engagement.</li></ul>
+        <div class="tags"><span class="tag">Arduino IDE</span><span class="tag">Curriculum development</span><span class="tag">Lesson planning</span></div>
+      </article>
+      <article class="t-item">
+        <div class="t-meta">Apr 2024 to Nov 2025</div>
+        <h3>Robotics Instructor</h3>
+        <p class="t-org">Various schools in Lagos</p>
+        <ul><li>Taught coding and robotics to primary and secondary school students, including a summer coding and robotics programme at Meadow Hall Schools (Jul to Nov 2024).</li><li>Taught Arduino programming with the Tinkercad simulator, with hands-on projects built from low-cost local materials.</li></ul>
+        <div class="tags"><span class="tag">Arduino</span><span class="tag">Tinkercad</span><span class="tag">Teaching</span></div>
+      </article>
+      <article class="t-item">
+        <div class="t-meta">Aug 2022 to Aug 2024</div>
+        <h3>IoT Ecosystem Member</h3>
+        <p class="t-org">NITHUB, University of Lagos</p>
+        <ul><li>Built team IoT prototypes: a smart home system (ESP32, DHT11, smoke sensor, alarm, RFID access), a smart farm (soil moisture and gas sensors), a self-moving robot car and a smart waste bin.</li><li>Wrote the C++ program for the smart waste bin on Arduino Uno.</li></ul>
+        <div class="tags"><span class="tag">Arduino Uno</span><span class="tag">ESP32</span><span class="tag">C++</span><span class="tag">Sensors</span></div>
+      </article>
+      <article class="t-item">
+        <div class="t-meta">Apr 2024 to Sep 2024</div>
+        <h3>SIWES Trainee, Arduino Programming and Embedded Systems</h3>
+        <p class="t-org">Automachoice Systems · Lagos</p>
+        <ul><li>Taught Arduino programming fundamentals to students in partner schools, including a self-driving motor car project.</li><li>Programmed Arduino in C/C++ to control LEDs, buzzers, and servo, DC and stepper motors; interfaced ultrasonic, DHT11, infrared and joystick sensors with Serial Monitor debugging.</li><li>Integrated LCD displays, relay modules and motor drivers to build and test basic automation and control systems.</li></ul>
+        <div class="tags"><span class="tag">Arduino C/C++</span><span class="tag">Embedded systems</span><span class="tag">Circuit debugging</span></div>
+      </article>
+    </div>
+
+    <h3 class="sub-title">Other experience</h3>
+    <div class="timeline">
+      <article class="t-item">
+        <div class="t-meta">Oct 2024 to Oct 2025</div>
+        <h3>Undergraduate Research Project: Portable Solar Generator System</h3>
+        <p class="t-org">University of Lagos</p>
+        <ul><li>Designed, built and tested a portable solar generator for teaching renewable-energy principles in technical schools, and defended it for my degree.</li></ul>
+      </article>
+      <article class="t-item">
+        <div class="t-meta">Aug 2023 to Oct 2023</div>
+        <h3>Project Management Intern</h3>
+        <p class="t-org">Atizay Consulting · Ibadan</p>
+        <ul><li>Gathered and organised market research data and tracked tasks and deadlines in Notion.</li></ul>
+      </article>
+      <article class="t-item">
+        <div class="t-meta">Feb 2021 to Feb 2023</div>
+        <h3>Electronics Apprentice</h3>
+        <p class="t-org">Mustafiz Power Solution · Ibadan</p>
+        <ul><li>Installed, tested and troubleshot solar and inverter systems, collected signal data and documented schematics.</li></ul>
+      </article>
+      <article class="t-item">
+        <div class="t-meta">Sep 2020 to Aug 2021</div>
+        <h3>Science Teacher</h3>
+        <p class="t-org">St. Mathes College · Ibadan</p>
+        <ul><li>Planned and taught science lessons with hands-on experiments, and assessed and reported student progress.</li></ul>
+      </article>
+    </div>
   </div>
 </section>
 
-<section>
-  <h2>Learning now</h2>
-  <div class="card">
-    <ul>
-      <li><b>Working with the OpenAI API</b>, DataCamp: API requests, prompting (zero-, one- and few-shot), system messages and conversation history</li>
-      <li>LLM APIs, prompt engineering and RAG pipelines, following the roadmap.sh AI Engineer path</li>
-      <li>Python, as the core language of the Talent Nation AI engineering curriculum</li>
-    </ul>
+<section id="education">
+  <div class="wrap">
+    <h2 class="sec-title">Education</h2>
+    <div class="grid2">
+      <div class="card"><h3>B.Sc. (Ed.) Technology Education, Electrical/Electronics</h3><p class="meta">University of Lagos · Jan 2022 to Sep 2025</p><p>Second Class Upper, CGPA 4.34/5.00</p></div>
+      <div class="card"><h3>Software Engineering Fellowship, AI-Native Track</h3><p class="meta">Learn2Earn NG (Talent Nation) · Feb 2026 to Feb 2028</p><p>In progress</p></div>
+      <div class="card"><h3>NCE, Computer and Physics Education</h3><p class="meta">Emmanuel Alayande College of Education, Oyo · 2017 to 2019</p><p>Federal Scholarship Board Award</p></div>
+      <div class="card"><h3>Certifications</h3><p class="meta">Working with the OpenAI API, DataCamp (2026) · Python and IoT Scholarship, CSA Africa (2022) · Foundations of Cybersecurity, Google via Coursera (2023)</p></div>
+    </div>
   </div>
 </section>
 
-<section>
-  <h2>Education</h2>
-  <div class="card">
-    <div class="row"><h3>B.Sc. (Ed.) Technology Education, Electrical/Electronics</h3><span class="when">2022 to 2025</span></div>
-    <p class="meta">University of Lagos &middot; Second Class Upper, CGPA 4.34/5.00</p>
-    <div class="row"><h3>NCE, Computer and Physics Education</h3><span class="when">2017 to 2019</span></div>
-    <p class="meta">Emmanuel Alayande College of Education, Oyo &middot; Federal Scholarship Board Award</p>
+<section id="awards">
+  <div class="wrap">
+    <h2 class="sec-title">Hackathons and awards</h2>
+    <div class="grid2">
+      <div class="card"><p class="place">1st Runner-Up</p><h3>BimpeAI Lagos Agentic AI Hack Night 2026</h3><p>2nd place with Kollect, an AI debt-collection assistant, built as a team with Emmanuel Usang. I produced the demo video.</p></div>
+      <div class="card"><p class="place">3rd of 85 teams</p><h3>IEEE TEMS Global Case Competition 2024</h3><p>2nd Runner-Up with the University of Lagos team, against teams from 18 countries.</p></div>
+      <div class="card"><p class="place">Honorary Award</p><h3>Technology and Vocational Education Students Association, UNILAG 2025</h3><p>For exceptional contributions to the association.</p></div>
+      <div class="card"><p class="place">Scholarship</p><h3>CSA Africa Python and IoT Scholarship 2022</h3><p>Full sponsorship; built IoT prototypes for smart-farm and smart-home applications with Python and ESP32.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <h2 class="sec-title">Projects</h2>
+    <div class="slider" id="slider" aria-roledescription="carousel" aria-label="Projects">
+      <div class="viewport">
+        <div class="track" id="track">
+
+          <div class="slide" role="group" aria-roledescription="slide" aria-label="1 of 4">
+            <article class="card">
+              <div class="shot"><img src="oyevolve.jpg" alt="Oyevolve home page: Know what is tested, where it was taught, and what to study next" loading="lazy"></div>
+              <div class="s-body">
+                <p class="kicker">Solo · 2026 · Qubators programme submission</p>
+                <h3>Oyevolve</h3>
+                <p class="concept">Connects each assessment question to the lecture, slide and note where it was taught, so learners see their real gaps.</p>
+                <h4>What I did</h4>
+                <ul><li>Conceived the product and wrote the requirements.</li><li>Directed AI-assisted development with OpenAI Codex, including Gemini-powered workflows that extract concepts and map questions to evidence.</li></ul>
+                <h4>Testing</h4>
+                <ul><li>Reviewed the generated code and checked key user workflows by hand and with Playwright before deploying.</li></ul>
+                <div class="tags"><span class="tag">Next.js</span><span class="tag">TypeScript</span><span class="tag">Gemini API</span><span class="tag">PostgreSQL</span><span class="tag">Playwright</span></div>
+                <div class="links"><a class="btn solid" href="https://oyevolve.vercel.app">Live</a><a class="btn ghost" href="https://github.com/OTimileyin/Oyevolve">Code</a></div>
+              </div>
+            </article>
+          </div>
+
+          <div class="slide" role="group" aria-roledescription="slide" aria-label="2 of 4">
+            <article class="card">
+              <div class="shot"><img src="veri-earn.jpg" alt="veri-earn home page: Verifiable micro-task earnings without exposing identity" loading="lazy"></div>
+              <div class="s-body">
+                <p class="kicker">Solo · 2026 · Rise In Midnight Builder Challenge</p>
+                <h3>veri-earn</h3>
+                <p class="concept">Gig workers prove completed tasks and earnings with zero-knowledge proofs, without revealing who they are.</p>
+                <h4>What I did</h4>
+                <ul><li>Took it from idea to on-chain deployment: concept, requirements, Compact contract, build and pitch, directing Replit, Antigravity, Claude and Codex.</li></ul>
+                <h4>Architecture</h4>
+                <ul><li>Proofs are generated in the browser with a Lace wallet; the contract is deployed on Midnight Preprod.</li></ul>
+                <div class="tags"><span class="tag">Compact</span><span class="tag">Midnight.js</span><span class="tag">TypeScript</span><span class="tag">Zero-knowledge</span></div>
+                <div class="links"><a class="btn solid" href="https://veri-earn.vercel.app">Live</a><a class="btn ghost" href="https://github.com/OTimileyin/veri-earn">Code</a></div>
+              </div>
+            </article>
+          </div>
+
+          <div class="slide" role="group" aria-roledescription="slide" aria-label="3 of 4">
+            <article class="card">
+              <div class="shot"><div class="ph">Jisr Pay<small>Cross-border payments on Stellar Testnet</small></div></div>
+              <div class="s-body">
+                <p class="kicker">Solo · 2026 · Stellar Testnet</p>
+                <h3>Jisr Pay</h3>
+                <p class="concept">Gulf-to-Africa remittance demo with an English and Arabic interface.</p>
+                <h4>What I did</h4>
+                <ul><li>Took it from idea to Testnet demo: concept, requirements, Soroban contract, build and pitch, directing Replit and Antigravity.</li></ul>
+                <h4>Architecture</h4>
+                <ul><li>A three-stage pipeline (Rate-Scout, Router, Reconciler) compares illustrative corridor fees, builds a Soroban payment and checks its result; right-to-left layout and PDF receipts.</li></ul>
+                <div class="tags"><span class="tag">TypeScript</span><span class="tag">Stellar SDK</span><span class="tag">Soroban</span><span class="tag">Node.js</span></div>
+                <div class="links"><a class="btn ghost" href="https://github.com/jisr-pay">Code</a></div>
+              </div>
+            </article>
+          </div>
+
+          <div class="slide" role="group" aria-roledescription="slide" aria-label="4 of 4">
+            <article class="card">
+              <div class="shot"><div class="ph">Kollect<small>1st Runner-Up, BimpeAI Agentic AI Hack Night</small></div></div>
+              <div class="s-body">
+                <p class="kicker">Team · 2026 · BimpeAI Lagos Agentic AI Hack Night</p>
+                <h3>Kollect</h3>
+                <p class="concept">An AI assistant that follows up with debtors by phone call, email and text message.</p>
+                <h4>What I did</h4>
+                <ul><li>Produced the team's demo video.</li></ul>
+                <div class="tags"><span class="tag">Agentic AI</span><span class="tag">AI voice calls</span><span class="tag">Hackathon</span></div>
+              </div>
+            </article>
+          </div>
+
+        </div>
+      </div>
+      <div class="controls">
+        <button class="icon-btn" id="prev" aria-label="Previous project"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+        <div class="dots" id="dots"></div>
+        <button class="icon-btn" id="next" aria-label="Next project"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
+        <button class="icon-btn" id="pause" aria-label="Pause slideshow" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <h2 class="sec-title">Skills</h2>
+    <div class="skills">
+      <div class="card"><h3>AI and LLMs</h3><div class="tags"><span class="tag">OpenAI API</span><span class="tag">Gemini API</span><span class="tag">Prompt engineering</span><span class="tag">Zero-, one- and few-shot prompting</span><span class="tag">Conversation history</span><span class="tag">RAG concepts</span></div></div>
+      <div class="card"><h3>AI-assisted development</h3><div class="tags"><span class="tag">OpenAI Codex</span><span class="tag">Claude</span><span class="tag">Antigravity</span><span class="tag">Replit</span><span class="tag">Writing requirements</span><span class="tag">Code review</span><span class="tag">Playwright testing</span></div></div>
+      <div class="card"><h3>Programming</h3><div class="tags"><span class="tag">Python (learning)</span><span class="tag">Go (learning)</span><span class="tag">C++ for Arduino</span><span class="tag">Bash</span><span class="tag">Git and GitHub</span><span class="tag">Linux</span></div></div>
+      <div class="card"><h3>Hardware and embedded</h3><div class="tags"><span class="tag">Arduino Uno</span><span class="tag">ESP32</span><span class="tag">Arduino IDE</span><span class="tag">Serial Monitor</span><span class="tag">Ultrasonic, DHT11 and IR sensors</span><span class="tag">Servo, DC and stepper motors</span><span class="tag">LCDs and relays</span></div></div>
+      <div class="card"><h3>Teaching</h3><div class="tags"><span class="tag">Curriculum development</span><span class="tag">Lesson planning</span><span class="tag">Classroom management</span><span class="tag">Tinkercad</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <h2 class="sec-title">Contact</h2>
+    <div class="contact">
+      <div>
+        <p class="lead" style="margin-bottom:12px">Open to AI engineering internships and collaborations.</p>
+        <ul class="c-list">
+          <li><span>Email</span><a href="mailto:oyelabitimi3@gmail.com">oyelabitimi3@gmail.com</a></li>
+          <li><span>LinkedIn</span><a href="https://linkedin.com/in/timoyelabi">linkedin.com/in/timoyelabi</a></li>
+          <li><span>GitHub</span><a href="https://github.com/OTimileyin">github.com/OTimileyin</a></li>
+          <li><span>CV</span><a href="cv.pdf">Download PDF</a></li>
+        </ul>
+      </div>
+      <form class="card" id="mailform">
+        <div><label for="f-name">Your name</label><input id="f-name" name="name" required autocomplete="name"></div>
+        <div><label for="f-msg">Message</label><textarea id="f-msg" name="msg" required></textarea></div>
+        <button class="btn solid" type="submit" style="justify-content:center">Open in your email app</button>
+        <p class="note">This opens a pre-filled email to me; nothing is sent from this page.</p>
+      </form>
+    </div>
   </div>
 </section>
 
 </main>
 
-<footer>Oluwatimileyin Timothy Oyelabi &middot; Lagos, Nigeria &middot; <a href="mailto:oyelabitimi3@gmail.com">oyelabitimi3@gmail.com</a></footer>
-</div>
+<footer><div class="wrap"><span>Oluwatimileyin Timothy Oyelabi · Lagos, Nigeria</span><a href="#home">Back to top</a></div></footer>
+
+<script>
+(function(){
+  var root=document.documentElement;
+  document.getElementById('theme').addEventListener('click',function(){
+    var t=root.getAttribute('data-theme')==='dark'?'light':'dark';root.setAttribute('data-theme',t);
+    try{localStorage.setItem('theme',t)}catch(e){}
+  });
+  var header=document.getElementById('top');
+  addEventListener('scroll',function(){header.classList.toggle('scrolled',scrollY>8)},{passive:true});
+  var burger=document.getElementById('burger'),menu=document.getElementById('menu');
+  burger.addEventListener('click',function(){var o=menu.classList.toggle('open');burger.setAttribute('aria-expanded',o)});
+  menu.addEventListener('click',function(e){if(e.target.tagName==='A'){menu.classList.remove('open');burger.setAttribute('aria-expanded','false')}});
+
+  document.getElementById('mailform').addEventListener('submit',function(e){
+    e.preventDefault();
+    var n=document.getElementById('f-name').value,m=document.getElementById('f-msg').value;
+    location.href='mailto:oyelabitimi3@gmail.com?subject='+encodeURIComponent('Hello from '+n)+'&body='+encodeURIComponent(m);
+  });
+
+  var slider=document.getElementById('slider'),track=document.getElementById('track'),slides=[].slice.call(track.children),dots=document.getElementById('dots');
+  var i=0,timer=null,paused=false,hold=false;
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  slides.forEach(function(_,k){var d=document.createElement('button');d.className='dot';d.setAttribute('aria-label','Show project '+(k+1));d.addEventListener('click',function(){go(k)});dots.appendChild(d)});
+  function go(k){
+    i=(k+slides.length)%slides.length;
+    var s=slides[i],vp=slider.querySelector('.viewport');
+    var off=s.offsetLeft-(vp.clientWidth-s.offsetWidth)/2;
+    track.style.transform='translateX('+(-off)+'px)';
+    slides.forEach(function(el,k){var a=k===i;el.classList.toggle('active',a);el.setAttribute('aria-hidden',a?'false':'true');el.querySelectorAll('a,button').forEach(function(x){x.tabIndex=a?0:-1})});
+    [].forEach.call(dots.children,function(d,k){d.setAttribute('aria-current',k===i?'true':'false')});
+  }
+  function start(){stop();if(!paused&&!hold&&!reduce)timer=setInterval(function(){go(i+1)},6000)}
+  function stop(){if(timer){clearInterval(timer);timer=null}}
+  document.getElementById('prev').addEventListener('click',function(){go(i-1)});
+  document.getElementById('next').addEventListener('click',function(){go(i+1)});
+  var pb=document.getElementById('pause');
+  pb.addEventListener('click',function(){paused=!paused;pb.setAttribute('aria-pressed',paused);pb.setAttribute('aria-label',paused?'Play slideshow':'Pause slideshow');pb.innerHTML=paused?'<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5l12 7-12 7z"/></svg>':'<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>';start()});
+  slider.addEventListener('mouseenter',function(){hold=true;stop()});
+  slider.addEventListener('mouseleave',function(){hold=false;start()});
+  slider.addEventListener('focusin',function(){hold=true;stop()});
+  slider.addEventListener('focusout',function(){hold=false;start()});
+  slider.addEventListener('keydown',function(e){if(e.key==='ArrowLeft'){go(i-1)}else if(e.key==='ArrowRight'){go(i+1)}});
+  var x0=null;
+  slider.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;hold=true;stop()},{passive:true});
+  slider.addEventListener('touchend',function(e){if(x0!==null){var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)go(dx<0?i+1:i-1)}x0=null});
+  slides.forEach(function(s,k){s.addEventListener('click',function(){if(k!==i)go(k)})});
+  addEventListener('resize',function(){go(i)});
+  go(0);start();
+})();
+</script>
 </body>
 </html>
