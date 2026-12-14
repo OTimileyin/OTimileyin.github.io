@@ -124,6 +124,7 @@ section+section{border-top:1px solid var(--line)}
 .slide.active{opacity:1;transform:none}
 .slide .card{overflow:hidden;height:100%}
 .shot{aspect-ratio:16/9;background:var(--soft);border-bottom:1px solid var(--line);overflow:hidden;display:grid;place-items:center}
+.shot video{width:100%;height:100%;object-fit:cover;background:#0f766e;display:block}
 .shot img{width:100%;height:100%;object-fit:cover;object-position:top;filter:grayscale(1);transition:filter .4s var(--ease)}
 .slide .card:hover .shot img,.slide .card:focus-within .shot img{filter:none}
 .shot .ph{font-weight:700;font-size:clamp(1.4rem,3vw,2.2rem);letter-spacing:-.02em;text-align:center;padding:20px}
@@ -370,7 +371,7 @@ svg.arch .ln{stroke:currentColor;stroke-width:1.5}
       <div class="viewport">
         <div class="track" id="track">
 
-          <div class="slide" role="group" aria-roledescription="slide" aria-label="1 of 4">
+          <div class="slide" role="group" aria-roledescription="slide" aria-label="1 of 5">
             <article class="card">
               <div class="shot"><img src="oyevolve.jpg" alt="Oyevolve home page: Know what is tested, where it was taught, and what to study next" loading="lazy"></div>
               <div class="s-body">
@@ -387,7 +388,7 @@ svg.arch .ln{stroke:currentColor;stroke-width:1.5}
             </article>
           </div>
 
-          <div class="slide" role="group" aria-roledescription="slide" aria-label="2 of 4">
+          <div class="slide" role="group" aria-roledescription="slide" aria-label="2 of 5">
             <article class="card">
               <div class="shot"><img src="veri-earn.jpg" alt="veri-earn home page: Verifiable micro-task earnings without exposing identity" loading="lazy"></div>
               <div class="s-body">
@@ -404,7 +405,23 @@ svg.arch .ln{stroke:currentColor;stroke-width:1.5}
             </article>
           </div>
 
-          <div class="slide" role="group" aria-roledescription="slide" aria-label="3 of 4">
+          <div class="slide" role="group" aria-roledescription="slide" aria-label="3 of 5">
+            <article class="card">
+              <div class="shot"><video controls preload="none" playsinline poster="canva-tracker-poster.jpg" aria-label="Demo video of the Canva Team Tracker"><source src="canva-tracker-demo.mp4" type="video/mp4"></video></div>
+              <div class="s-body">
+                <p class="kicker">Solo · 2026 · Google Sheets and AppSheet</p>
+                <h3>Canva Team Tracker</h3>
+                <p class="concept">Tracks customers on shared Canva Pro teams for a reseller: who to move when a team ends early, who has used their 30 days, and when every team is full.</p>
+                <h4>What I did</h4>
+                <ul><li>Designed the data model and formulas: each customer's days are counted only while their team is active, and a daily screen lists every move with the WhatsApp message written for each customer.</li><li>Built a phone app on the same data with Google AppSheet, with dropdowns and date pickers to stop typos.</li></ul>
+                <h4>Problem I solved</h4>
+                <ul><li>Rows added from the app wiped the sheet's formulas, so I split the workbook into input tabs the app writes to and read-only calculated tabs.</li><li>The reseller I built it for chose not to adopt it, which taught me to confirm a user feels the problem before building.</li></ul>
+                <div class="tags"><span class="tag">Google Sheets</span><span class="tag">AppSheet</span><span class="tag">Spreadsheet formulas</span><span class="tag">No-code</span></div>
+              </div>
+            </article>
+          </div>
+
+          <div class="slide" role="group" aria-roledescription="slide" aria-label="4 of 5">
             <article class="card">
               <div class="shot"><div class="ph">Jisr Pay<small>Cross-border payments on Stellar Testnet</small></div></div>
               <div class="s-body">
@@ -421,7 +438,7 @@ svg.arch .ln{stroke:currentColor;stroke-width:1.5}
             </article>
           </div>
 
-          <div class="slide" role="group" aria-roledescription="slide" aria-label="4 of 4">
+          <div class="slide" role="group" aria-roledescription="slide" aria-label="5 of 5">
             <article class="card">
               <div class="shot"><div class="ph">Kollect<small>1st Runner-Up, BimpeAI Agentic AI Hack Night</small></div></div>
               <div class="s-body">
@@ -576,7 +593,7 @@ svg.arch .ln{stroke:currentColor;stroke-width:1.5}
   });
 
   var slider=document.getElementById('slider'),track=document.getElementById('track'),slides=[].slice.call(track.children),dots=document.getElementById('dots');
-  var i=0,timer=null,paused=false,hold=false;
+  var i=0,timer=null,paused=false,hold=false,playing=false;
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   slides.forEach(function(_,k){var d=document.createElement('button');d.className='dot';d.setAttribute('aria-label','Show project '+(k+1));d.addEventListener('click',function(){go(k)});dots.appendChild(d)});
   function go(k){
@@ -586,8 +603,9 @@ svg.arch .ln{stroke:currentColor;stroke-width:1.5}
     track.style.transform='translateX('+(-off)+'px)';
     slides.forEach(function(el,k){var a=k===i;el.classList.toggle('active',a);el.setAttribute('aria-hidden',a?'false':'true');el.querySelectorAll('a,button').forEach(function(x){x.tabIndex=a?0:-1})});
     [].forEach.call(dots.children,function(d,k){d.setAttribute('aria-current',k===i?'true':'false')});
+    slides.forEach(function(el,k){if(k!==i)el.querySelectorAll('video').forEach(function(v){v.pause()})});
   }
-  function start(){stop();if(!paused&&!hold&&!reduce)timer=setInterval(function(){go(i+1)},6000)}
+  function start(){stop();if(!paused&&!hold&&!playing&&!reduce)timer=setInterval(function(){go(i+1)},6000)}
   function stop(){if(timer){clearInterval(timer);timer=null}}
   document.getElementById('prev').addEventListener('click',function(){go(i-1)});
   document.getElementById('next').addEventListener('click',function(){go(i+1)});
@@ -602,6 +620,7 @@ svg.arch .ln{stroke:currentColor;stroke-width:1.5}
   slider.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;hold=true;stop()},{passive:true});
   slider.addEventListener('touchend',function(e){if(x0!==null){var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)go(dx<0?i+1:i-1)}x0=null});
   slides.forEach(function(s,k){s.addEventListener('click',function(){if(k!==i)go(k)})});
+  track.querySelectorAll('video').forEach(function(v){v.addEventListener('play',function(){playing=true;stop()});v.addEventListener('pause',function(){playing=false;start()});v.addEventListener('ended',function(){playing=false;start()})});
   addEventListener('resize',function(){go(i)});
   go(0);start();
 })();
